@@ -17,7 +17,7 @@ public:
         int lh = heightleft(root);
         int rh = heightright(root);
 
-        if(lh == rh) return (1<<lh)-1;
+        if(lh == rh) return pow(2, lh) - 1;
 
         return 1 + countNodes(root->left) + countNodes(root->right);
     }
