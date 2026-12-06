@@ -11,17 +11,32 @@
  */
 class Solution {
 public:
-    void helper(TreeNode* root,int &count){
-        if(!root) return ;
+    int countNodes(TreeNode* root) {
+        if(root == NULL) return 0;
 
-        count++;
-        helper(root->left,count);
-        helper(root->right,count);
+        int lh = heightleft(root);
+        int rh = heightright(root);
+
+        if(lh == rh) return (1<<lh)-1;
+
+        return 1 + countNodes(root->left) + countNodes(root->right);
     }
 
-    int countNodes(TreeNode* root) {
-        int count = 0;
-        helper(root,count);
-        return count;
+    int heightleft(TreeNode* node){
+        int height = 0;
+        while(node){
+            height++;
+            node = node->left;
+        }
+        return height;
+    }
+
+    int heightright(TreeNode* node){
+        int height = 0;
+        while(node){
+            height++;
+            node = node->right;
+        }
+        return height;
     }
 };
