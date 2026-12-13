@@ -2,18 +2,16 @@ class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
         unordered_map<int,int>freq;
-        int ans;
 
-        for(int i = 0;i<nums.size();i++){
-            freq[nums[i]]++;
+        for(int x:nums){
+            freq[x]++;
         }
 
         for(auto it:freq){
             if(it.second == 1){
-                ans = it.first;
+                return it.first;
             }
         }
-
-        return ans;
+        return {};
     }
 };
